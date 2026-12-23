@@ -1,0 +1,43 @@
+name: Bump casks
+
+# Picks up new releases from each app's own update feed, so releasing an app needs no
+# step here. GitHub pauses the schedule after 60 days without repo activity: re-enable it
+# on the Actions page, or use Run workflow.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: bump
+
+jobs:
+  bump:
+    # macOS, because the audit checks the app's signature.
+    runs-on: macos-latest
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Use this checkout as the tap
+        run: |
+          brew update --quiet
+          taps="$(brew --repository)/Library/Taps/danyhoron"
+          mkdir -p "$taps"
+          ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
+          brew trust danyhoron/tap
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Bump
+        run: .github/bump.sh
+
+      # Also after a failure: bump.sh undoes the cask that failed, and the others still go out.
+      - name: Push
+        if: ${{ !cancelled() }}
+        run: git push
