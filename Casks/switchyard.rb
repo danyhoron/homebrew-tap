@@ -1,6 +1,6 @@
 cask "switchyard" do
-  version "0.3.3"
-  sha256 "e54fa884f79201f2bd17b32fb36895689620f9db92db5b3944f90a42bc4d5053"
+  version "0.3.4"
+  sha256 "7b89e1fdb94d4199ea58e435b77a3450e1b8b157be3bca25a00ae6fca39d904a"
 
   url "https://updates.horon.ro/switchyard/#{version}/Switchyard-#{version}.zip"
   name "Switchyard"
