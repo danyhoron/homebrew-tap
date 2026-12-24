@@ -16,6 +16,5 @@ sheets as well.
 
 ## Maintenance
 
-A daily workflow reads each app's update feed and commits the new version and checksum.
-To run it sooner, use **Run workflow** on the Actions page. To add an app, add its cask to
-`Casks/` with a `livecheck` block.
+A daily job on my own server reads each app's update feed and pushes the new version and
+checksum here. To add an app, add its cask to `Casks/` with a `livecheck` block.
